@@ -1,0 +1,361 @@
+{
+  "info": {
+    "_postman_id": "f5a73185-8f2a-4458-ba02-297c3ed0e24d",
+    "name": "BriBooks-Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "30269154"
+  },
+  "item": [
+    {
+      "name": "JWT-Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\" : \"Shah Alam\",\r\n    \"email\" : \"shah@gmail.com\",\r\n    \"password\" : \"shah@99\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "jwt-login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\" : \"shah@gmail.com\",\r\n    \"password\" : \"shah@99\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "jwt-login",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzkzOTY1MzUsImV4cCI6MTc3OTQwMDEzNSwibmJmIjoxNzc5Mzk2NTM1LCJqdGkiOiJ5Y3lydkJEdEhJeDFKREFyIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.IWRPRDQtjoOGklPv8WrLqT2SCTlawbpe5fU2nDuQW2o",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/profile",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzkzOTY1MzUsImV4cCI6MTc3OTQwMDEzNSwibmJmIjoxNzc5Mzk2NTM1LCJqdGkiOiJ5Y3lydkJEdEhJeDFKREFyIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.IWRPRDQtjoOGklPv8WrLqT2SCTlawbpe5fU2nDuQW2o",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Test Book 3",
+              "type": "text",
+              "uuid": "ca33483c-bc74-43e4-a44f-6b3c5a8a026e"
+            },
+            {
+              "key": "author",
+              "value": "Shah Alam 2",
+              "type": "text",
+              "uuid": "c07eb7c6-bd0b-4f56-84be-189fec7305da"
+            },
+            {
+              "key": "cover_image",
+              "type": "file",
+              "uuid": "7fb38069-4924-4904-8ae9-4927c58f0a2a",
+              "src": "postman-cloud:///1f14b7a5-4c05-4460-9234-0595ac063053"
+            },
+            {
+              "key": "price",
+              "value": "499",
+              "type": "text",
+              "uuid": "d9c8774e-c572-4a45-b6bd-063ea62745ea"
+            },
+            {
+              "key": "published_date",
+              "value": "2024-01-11",
+              "type": "text",
+              "uuid": "db2bcd8b-6231-4727-9636-0d58e8b33b4e"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/books",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Books",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzkzOTY1MzUsImV4cCI6MTc3OTQwMDEzNSwibmJmIjoxNzc5Mzk2NTM1LCJqdGkiOiJ5Y3lydkJEdEhJeDFKREFyIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.IWRPRDQtjoOGklPv8WrLqT2SCTlawbpe5fU2nDuQW2o",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/books?search=Test",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "Test"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Book By Id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzkzOTY1MzUsImV4cCI6MTc3OTQwMDEzNSwibmJmIjoxNzc5Mzk2NTM1LCJqdGkiOiJ5Y3lydkJEdEhJeDFKREFyIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.IWRPRDQtjoOGklPv8WrLqT2SCTlawbpe5fU2nDuQW2o",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/books/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzkzOTY1MzUsImV4cCI6MTc3OTQwMDEzNSwibmJmIjoxNzc5Mzk2NTM1LCJqdGkiOiJ5Y3lydkJEdEhJeDFKREFyIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.IWRPRDQtjoOGklPv8WrLqT2SCTlawbpe5fU2nDuQW2o",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Updated Book Title",
+              "type": "text",
+              "uuid": "a1d3a76c-70dd-45ff-b803-101726320d4a"
+            },
+            {
+              "key": "author",
+              "value": "Shah",
+              "type": "text",
+              "uuid": "ee902bc4-0b83-407c-994e-5934ed8f4378"
+            },
+            {
+              "key": "price",
+              "value": "599",
+              "type": "text",
+              "uuid": "17f98011-9adb-4472-85bc-aefc2a270c74"
+            },
+            {
+              "key": "published_date",
+              "value": "2024-01-10",
+              "type": "text",
+              "uuid": "ba921cc4-f60d-4b8f-9846-09355e933cfe"
+            },
+            {
+              "key": "cover_image",
+              "type": "file",
+              "uuid": "4707a318-40fa-4620-9ba3-3f6dce7e1e78",
+              "src": "postman-cloud:///1f14b7a5-4c05-4460-9234-0595ac063053"
+            },
+            {
+              "key": "_method",
+              "type": "text",
+              "uuid": "cdffba6c-e126-4fa5-aa58-82c6098b42fd",
+              "value": "PUT"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/books/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SoftDelete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzkzOTU3NjMsImV4cCI6MTc3OTM5OTM2MywibmJmIjoxNzc5Mzk1NzYzLCJqdGkiOiJOSklicWxtR2pkVlNGUzczIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.mMpBM0XUUYRkr6CKc3LCdeGdx2BRg0VJLV6a_p33h8s",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/books/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
